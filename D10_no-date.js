@@ -101,20 +101,19 @@ function deleteone(myString, myBool) {
 
   Es.: onlyLetters("I have 4 dogs") => ritorna "I have dogs"
 */
-function onlyLetters(myString) {
-  const numbers = "0123456789";
-  const splittedString = myString.split(" ");
-  for (let i = 0; 1 < splittedstring.length; i++) {
-    for (let j = e; j < numbers.length; j++) {
-      if (splittedString[i] === numbers[j]) {
-        splittedString.splice(i, 1);
+function onlyLetters(str) {
+  const numbers = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+  const newWords = str.split(" ");
+  for (let i = 0; i < newWords.length; i++) {
+    for (let L = 0; L < numbers.length; L++) {
+      if (newWords[i] === numbers[L]) {
+        newWords.splice(i, 1);
       }
     }
   }
-  return splittedString;
+  return newWords;
 }
-
-const stringWithNumber = "Ho sbucciato 4 Pere e 2 mele, ora ho 2 noccioli";
+console.log(onlyLetters("Ho sbucciato 4 Pere e 2 mele, ora ho 2 noccioli"));
 /* ESERCIZIO 6
   Crea una funzione chiamata "isThisAnEmail" che riceve una stringa come parametro e ritorna true se la stringa è un valido indirizzo email.
 */
@@ -122,10 +121,9 @@ function isThisAnEmail(myString) {
   for (let i = 0; 1 < myString.length; i++) {
     if (myString[i] === "@") {
       const emailDom = myString.split("@");
-
       if (emailDom.length === 2) {
-        for (let j = 0; j < emailDom[1].length; j++) {
-          if (emailDom[1][j] === ".") {
+        for (let L = 0; L < emailDom[1].length; L++) {
+          if (emailDom[1][L] === ".") {
             const isEmailDomain = emailDom[1].split(".");
             if (isEmailDomain.length === 2) return true;
           }
@@ -149,7 +147,23 @@ console.log(isThisAnEmail("asdf@gmail.com"));
       values: [3, 3, 4]
   }
 */
+function rollDice(x) {
+  const newDice = [];
+  let sum = 0;
+  const diceArray = [];
 
+  for (let i = 0; i < x; i++) {
+    const numb = dice();
+    diceArray.push(numb);
+    sum += numb;
+  }
+
+  newDice.dice = diceArray;
+  newDice.sum = sum;
+  return newDice;
+}
+
+console.log(rollDice(3));
 // Arrays & Oggetti
 
 // NOTA: l'array "movies" usato in alcuni esercizi è definito alla fine di questo file
@@ -158,18 +172,21 @@ console.log(isThisAnEmail("asdf@gmail.com"));
   Scrivi una funzione chiamata "deleteProp" che riceve un oggetto e una stringa come parametri; deve ritornare l'oggetto fornito dopo aver eliminato
   in esso la proprietà chiamata come la stringa passata come secondo parametro.
 */
-
+function deleteProp(str, me) {
+  delete me[str];
+  return me;
+}
 /* ESERCIZIO 12
   Scrivi una funzione chiamata "newestMovie" che trova il film più recente nell'array "movies" fornito.
 */
 function newestMovie(myMovies) {
-  let lastfilm = Object.assign(myMovies[0]);
+  let latestfilm = Object.assign(myMovies[0]);
   for (let i = 1; i < myMovies.length; i++) {
-    if (myMovies[i].Year > lastfilm.Year) {
-      lastfilm = Object.assign(myMovies[i]);
+    if (myMovies[i].Year > latestfilm.Year) {
+      latestfilm = Object.assign(myMovies[i]);
     }
   }
-  return lastfilm;
+  return latestfilm;
 }
 /* ESERCIZIO 13
   Scrivi una funzione chiamata countMovies che ritorna il numero di film contenuti nell'array "movies" fornito.*/
@@ -191,23 +208,23 @@ function onlyTheYears(myMovies) {
   Scrivi una funzione chiamata "onlyInLastMillennium" che ritorna solamente i film prodotto nel millennio scorso contenuti nell'array "movies" fornito.
 */
 function onlyInLastMillennium(myMovies) {
-  const lastMilleniumYears = [];
+  const MilleniumYears = [];
   myMovies.forEach((movie) => {
     if (movie.Year < 2000) {
-      lastMilleniumYears.push(movie);
+      MilleniumYears.push(movie);
     }
   });
-  return lastMilleniumYears;
+  return MilleniumYears;
 }
 /* ESERCIZIO 16
   Scrivi una funzione chiamata "sumAllTheYears" che ritorna la somma di tutti gli anni in cui sono stati prodotti i film contenuti nell'array "movies" fornito.
 */
 function sumAllTheYears(myMovies) {
-  let yearsSun = 0;
+  let Sum = 0;
   myMovies.forEach((movie) => {
-    yearsSum += parseInt(movie.Year);
+    Sum += parseInt(movie.Year);
   });
-  return yearsSum;
+  return Sum;
 }
 /* ESERCIZIO 17
   Scrivi una funzione chiamata "searchByTitle" che riceve una stringa come parametro e ritorna i film nell'array "movies" fornito che la contengono nel titolo.
@@ -226,41 +243,93 @@ function searchByTitle(myMovies, myString) {
   Scrivi una funzione chiamata "searchAndDivide" che riceve una stringa come parametro e ritorna un oggetto contenente due array: "match" e "unmatch".
   "match" deve includere tutti i film dell'array "movies" fornito che contengono la stringa fornita all'interno del proprio titolo, mentre "unmatch" deve includere tutti i rimanenti.
 */
+function searchAndDivide(str) {
+  let newObject = {
+    match: [],
+    unmatch: [],
+  };
+  movies.forEach((parameter) => {
+    if (parameter.Title.includes(str) === true) {
+      newObject.match.push(parameter);
+    } else newObject.unmatch.push(parameter);
+  });
+  return newObject;
+}
 
 /* ESERCIZIO 19
   Scrivi una funzione chiamata "removeIndex" che riceve un numero come parametro e ritorna l'array "movies" fornito privo dell'elemento nella posizione ricevuta come parametro.
 */
-
+function removeIndex(deletefilms) {
+  movies.splice(0, 1);
+  return movies;
+}
+console.log(4);
 // DOM (nota: gli elementi che selezionerai non si trovano realmente nella pagina)
 
 /* ESERCIZIO 20
   Scrivi una funzione per selezionare l'elemento dotato di id "container" all'interno della pagina.
 */
-
+function selectContainer() {
+  const container = document.getElementById("container");
+  return container;
+}
 /* ESERCIZIO 21
   Scrivi una funzione per selezionare ogni tag <td> all'interno della pagina.
 */
 
+function selectTd() {
+  const tabTd = document.querySelectorAll("td");
+
+  for (let i = 0; i < tabTd.length; i++) {
+    console.log(allTd[i].innerText);
+    return tabTd;
+  }
+}
 /* ESERCIZIO 22
   Scrivi una funzione che, tramite un ciclo, stampa in console il testo contenuto in ogni tag <td> all'interno della pagina.
 */
-
+function getTdContent() {
+  const tabTd = document.querySelectorAll("td");
+}
 /* ESERCIZIO 23
   Scrivi una funzione per aggiungere un background di colore rosso a ogni link all'interno della pagina.
 */
-
+function crimsonLink() {
+  const links = document.querySelectorAll("a");
+  for (let i = 0; i < links.length; i++) {
+    links[i].style.backgroundcolor = "crimson";
+  }
+}
+console.log(crimsonLink());
 /* ESERCIZIO 24
   Scrivi una funzione per aggiungere un nuovo elemento alla lista non ordinata con id "myList".
 */
+const lista = document.getElementById("myList");
+
+function addNewElement(lista, newList) {
+  const newElement = document.createElement("li");
+  newElement.innerText = newList;
+  lista.appendChild(newElement);
+}
+console.log(addNewElement(lista, "ecco una nuovo elemento"));
 
 /* ESERCIZIO 25
   Scrivi una funzione per svuotare la lista non ordinata con id "myList".
 */
-
+function deleteList() {
+  const ul = document.querySelectorAll("#myList>li");
+  ul.forEach((element) => {
+    element.remove(element);
+  });
+}
+deleteList();
 /* ESERCIZIO 26
   Scrivi una funzione per aggiungere ad ogni tag <tr> la classe CSS "test"
 */
-
+function newTest() {
+  const tr = document.querySelectorAll("tr");
+  tr.forEach((tr) => tr.classList.add("test"));
+}
 // [EXTRA] JS Avanzato
 
 /* ESERCIZIO 27
@@ -394,3 +463,4 @@ const movies = [
     Poster: "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_SX300.jpg",
   },
 ];
+console.log(searchAndDivide("Lord"));
