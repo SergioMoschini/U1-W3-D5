@@ -71,6 +71,7 @@ let a = 10;
 let b = 20;
 
 let biggestOne = whoIsBigger(a, b);
+console.log(whoIsBigger);
 /* ESERCIZIO 3
   Crea una funzione chiamata "splitMe" che riceve una stringa come parametro e ritorna un'array contenente ogni parola della stringa.
 
@@ -78,15 +79,15 @@ let biggestOne = whoIsBigger(a, b);
 */
 function splitMe(myString) {
   splittedString = myString.split(" ");
-  for (let i = 0; 1 < splittedString.length; i++) {
+  for (let i = 0; i < splittedString.length; i++) {
     const splittedWord = splittedString[i].split("");
     splittedWord[0] - splittedWord[0].toUpperCase();
     splittedString[i] = splittedWord.join("");
   }
   return splittedString;
 }
-const stringToSplit = "";
-console.log(splitMe(stringToSplit));
+
+console.log(splitMe("string To Split"));
 /* ESERCIZIO 4
   Crea una funzione chiamata "deleteOne" che riceve una stringa e un booleano come parametri.
   Se il valore booleano è true la funzione deve ritornare la stringa senza il primo carattere, altrimenti la deve ritornare senza l'ultimo.
